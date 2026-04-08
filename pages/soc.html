@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="soc">
+
+<canvas id="matrix-bg"></canvas>
+
+<nav>
+    <h1>CyberSecurity</h1>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="red.html">Red Team</a></li>
+        <li><a href="blue.html">Blue Team</a></li>
+        <li><a href="purple.html">Purple Team</a></li>
+        <li><a href="soc.html">SOC</a></li>
+        <li><a href="terminal.html">Terminal</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <h2>SOC</h2>
+    <p>Security Operations Center — monitoring 24/7</p>
+    <div class="hero-line"></div>
+</div>
+
+<img src="../assets/img/gren.png" class="page-image" alt="SOC">
+
+<section>
+    <div class="content-card">
+        <h3>Co to jest SOC?</h3>
+        <p>SOC (Security Operations Center) to zespół specjalistów, który monitoruje
+        systemy informatyczne w czasie rzeczywistym, aby wykrywać i reagować na zagrożenia.
+        Pracuje nieprzerwanie przez 24 godziny na dobę, 7 dni w tygodniu.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Główne zadania</h3>
+        <ul>
+            <li>Stałe monitorowanie sieci i systemów (24/7)</li>
+            <li>Analiza logów i korelacja zdarzeń bezpieczeństwa</li>
+            <li>Wykrywanie i klasyfikacja cyberataków</li>
+            <li>Reagowanie na incydenty i eskalacja</li>
+            <li>Tworzenie raportów i dokumentacji bezpieczeństwa</li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Poziomy SOC (Tier)</h3>
+        <ul>
+            <li>Tier 1 — monitoring alertów i pierwsza analiza</li>
+            <li>Tier 2 — głębsza analiza incydentów</li>
+            <li>Tier 3 — zaawansowane śledztwa i threat hunting</li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Narzędzia</h3>
+        <ul>
+            <li>SIEM — np. Splunk, IBM QRadar</li>
+            <li>IDS/IPS — Snort, Suricata</li>
+            <li>EDR — Endpoint Detection &amp; Response</li>
+            <li>SOAR — automatyzacja reagowania na incydenty</li>
+            <li>Threat Intelligence Platforms</li>
+        </ul>
+    </div>
+</section>
+
+<script>
+(function() {
+    const canvas = document.getElementById('matrix-bg');
+    const ctx = canvas.getContext('2d');
+    const letters = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリギジヂビピウゥクスツヌフムユュルグズヅブプエェケセテネヘメレゲゼデベペオォコソトノホモヨョロヲゴゾドボポ0123456789';
+    const fontSize = 16;
+    let columns, drops;
+
+    function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / fontSize);
+        drops = Array(columns).fill(1);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0F0';
+        ctx.font = fontSize + 'px monospace';
+        for (let i = 0; i < drops.length; i++) {
+            ctx.fillText(letters[Math.floor(Math.random() * letters.length)], i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 60);
+})();
+</script>
+
+</body>
+</html>

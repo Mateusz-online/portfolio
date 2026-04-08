@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="terminal-page">
+
+<nav>
+    <h1>CyberSecurity</h1>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="red.html">Red Team</a></li>
+        <li><a href="blue.html">Blue Team</a></li>
+        <li><a href="purple.html">Purple Team</a></li>
+        <li><a href="soc.html">SOC</a></li>
+        <li><a href="terminal.html">Terminal</a></li>
+    </ul>
+</nav>
+
+<div id="terminal" onclick="focusInput()">
+    <div class="terminal-titlebar">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span>bash — user@cybersec</span>
+    </div>
+    <div class="terminal-body">
+        <div id="output">
+            <p>CyberSec Terminal v1.0</p>
+            <p>Online UNIX terminal simulator</p>
+            <p>Type <span style="color:#fff">"help"</span> to see available commands.</p>
+            <br>
+        </div>
+        <div class="line">
+            <span class="prompt">user@cybersec:~$</span>
+            <input type="text" id="input" autofocus autocomplete="off" spellcheck="false">
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/script.js"></script>
+</body>
+</html>
